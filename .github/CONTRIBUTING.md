@@ -1,78 +1,81 @@
 # Contributing to DevFabric
 
-Thanks for considering a contribution. DevFabric is an early-stage project, so clear issue discussion and focused changes are especially helpful. Contributions are welcome in frontend, backend, AI integrations, Rust/CLI, testing, and documentation.
+Thank you for contributing to **DevFabric**! This project is selected for **[Social Winter of Code (SWoC)](https://www.swoc.in/)**, and we welcome contributions across frontend, backend, AI integrations, Rust/CLI, testing, and documentation.
 
 ## Before you start
 
-1. Read the root [README](../README.md), especially its implementation status and setup sections.
-2. Check [good first issue guidance](GOOD_FIRST_ISSUE.md) and [the proposed issue roadmap](../STARTER_ISSUES.md).
-3. Check existing GitHub issues before opening a duplicate. The roadmap is not a list of already-open issues.
-4. For a substantial change, open or comment on an issue first to agree on scope. For a small documentation correction, a pull request is fine.
-
-If anything is unclear, ask in the relevant issue. Please include the component and the command or steps you tried.
+1. Read the root [README](../README.md) for the project overview, architecture, and setup steps.
+2. Check [good first issue guidance](GOOD_FIRST_ISSUE.md) and the proposed roadmap in [STARTER_ISSUES.md](../STARTER_ISSUES.md).
+3. Search existing [GitHub Issues](https://github.com/deepikagandla7456/devfabric/issues) before creating a duplicate.
+4. For substantial features or refactors, open or comment on an issue first to align on scope. Small documentation or typo fixes can go straight to a PR.
 
 ## Fork and clone
 
-1. Fork `https://github.com/deepikagandla7456/devfabric` using GitHub.
-2. Clone your fork and enter the repository:
+1. Fork `https://github.com/deepikagandla7456/devfabric` on GitHub.
+2. Clone your fork:
 
    ```bash
    git clone https://github.com/<your-github-username>/devfabric.git
    cd devfabric
    ```
 
-3. Add the upstream repository so you can sync later:
+3. Add the upstream remote:
 
    ```bash
    git remote add upstream https://github.com/deepikagandla7456/devfabric.git
    ```
 
-4. Create a focused branch:
+4. Create a feature branch:
 
    ```bash
-   git switch -c docs/describe-api-setup
+   git switch -c feat/describe-your-change
    ```
 
-Use a descriptive branch name appropriate to your change.
+## Local setup
 
-## Set up the relevant component
+Run `python dev.py` for a quick environment check, or follow the backend and frontend steps in [README.md](../README.md).
 
-Follow the backend or frontend steps in the root [README](../README.md). The repository currently has no automated test suite or CI workflow. Do not assume the React interface is connected to the backend in local development.
+- **Backend:** `python -m pip install -r backend/requirements-dev.txt` then `python -m uvicorn backend.app:app --reload`
+- **Frontend:** `cd frontend && npm install && npm start` (configured to proxy `/api/*` requests to `http://127.0.0.1:8000`)
 
-Available checks include:
+## Verification checks
 
-- Backend syntax: `python -m compileall backend`
-- Backend smoke check: start the API as shown in the README, then request `http://127.0.0.1:8000/api/health`.
-- Frontend production build: from `frontend/`, run `npm run build`.
+GitHub Actions (`.github/workflows/ci.yml`) runs these checks on every push and pull request to `main`:
 
-The Rust crates and `dev.py` are incomplete/broken in the current repository. If your change targets them, record the existing build or syntax failure and distinguish it from regressions caused by your branch. Do not claim those checks pass unless they do.
+- Backend syntax: `python -m compileall -q backend api dev.py`
+- Backend tests: `pytest -v`
+- Frontend production build: `cd frontend && npm run build`
 
-## Make and verify your changes
+Please run the checks relevant to your change before opening a PR.
 
-- Keep the change focused on the agreed issue.
-- Follow the existing language and formatting patterns.
-- Add or update tests when the relevant test infrastructure is available; if there is no suitable test yet, explain how you manually verified the change.
-- Update documentation when setup instructions, API behavior, or feature status changes.
-- Do not commit credentials, private code, or generated build output.
-- Do not describe heuristic or incomplete functionality as production-ready.
+> **Note:** The Rust crates (`devfabric-cli/` and `devfabric-server/`) are still early-stage scaffolding and are not yet part of the default CI checks.
 
-## Commit and submit a pull request
+## Guidelines
 
-1. Review your changes with `git diff` and run the relevant checks.
-2. Commit with a concise message describing the change:
+- Keep pull requests focused on a single issue or improvement.
+- Do not commit secrets, `.env` files, or generated build artifacts.
+- Add or update tests in `backend/tests/` whenever you change API behavior.
+- Update documentation when setup steps, environment variables, or endpoints change.
+- Follow the [Code of Conduct](CODE_OF_CONDUCT.md) and report security vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
+
+## Submitting a pull request
+
+1. Review your changes with `git diff`.
+2. Commit with a clear message:
 
    ```bash
    git add <changed-files>
-   git commit -m "Document local API setup"
+   git commit -m "Add descriptive commit message"
    ```
 
-3. Push your branch:
+3. Push to your fork:
 
    ```bash
-   git push -u origin docs/describe-api-setup
+   git push -u origin feat/describe-your-change
    ```
 
-4. Open a pull request from your fork/branch to the repository's default branch. Fill out the pull request template, link the related issue if one exists, summarize verification, and mention known limitations.
-5. Respond to review feedback and update the pull request as needed.
+4. Open a pull request against `main`, fill out the [PR template](PULL_REQUEST_TEMPLATE.md), and link the related issue if applicable.
 
-There is no checked-in license or formal maintainer response-time commitment yet. Please do not assume a particular license or program reward; see the root README and ask in an issue if that affects your contribution.
+## License
+
+By contributing to DevFabric, you agree that your contributions will be licensed under the project's [MIT License](../LICENSE).

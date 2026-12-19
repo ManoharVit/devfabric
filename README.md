@@ -1,136 +1,174 @@
+<div align="center">
+
 # DevFabric
 
-**An open-source AI-powered developer experience platform**
+**An open-source, AI-powered Developer Experience Platform**
 
-DevFabric is an early-stage community project exploring ways to simplify everyday development work with code understanding, debugging assistance, test generation, and developer workflow tools. The repository currently contains a small Python API and React interface, alongside Rust CLI and server experiments that are not yet complete.
+*Selected for [Social Winter of Code (SWoC)](https://www.swoc.in/)*
 
-The goal is to build these pieces carefully with contributors—not to present an unfinished prototype as a complete AI development ecosystem.
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Program: SWoC](https://img.shields.io/badge/SWoC-Selected%20Project-orange.svg)](https://www.swoc.in/)
+[![Backend: FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688.svg)](backend/app.py)
+[![Frontend: React](https://img.shields.io/badge/Frontend-React%2018-61dafb.svg)](frontend/)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fdeepikagandla7456%2Fdevfabric)
 
-## The problem
+[Live Demo Setup](#-deploying-to-vercel) • [Quick Start](#-installation-and-setup) • [API Docs](#-api-endpoints) • [Contributing](#-how-to-contribute) • [Issues](https://github.com/deepikagandla7456/devfabric/issues)
 
-Developers regularly spend time understanding unfamiliar code, investigating errors, writing tests, and repeating workflow steps. DevFabric explores whether focused, accessible tools can make some of that work easier. Existing code assistants and workflows have different trade-offs; DevFabric is an open project to learn, build, and improve in the open.
+</div>
 
-## Vision and objectives
+---
 
-DevFabric aims to help developers simplify everyday tasks through AI-assisted code understanding, debugging support, test generation, and workflow improvements. The project objectives are to:
+> **Official Program Notice:** **DevFabric** is a part of and selected for **[Social Winter of Code (SWoC)](https://www.swoc.in/)**. Contributions, feature ideas, bug reports, tests, and documentation improvements are welcome from the community!
 
-- Make a small, understandable foundation that contributors can run locally.
-- Improve the quality, reliability, and testability of the existing API and interface.
-- Explore AI integrations without claiming that the current heuristic prototype is a production assistant.
-- Welcome contributions across frontend, backend, AI integrations, CLI, testing, and documentation.
+## 1. What is DevFabric?
 
-## Current features and implementation status
+DevFabric is an open-source, AI-powered **Developer Experience Platform** designed to simplify everyday software development tasks. It brings multiple AI-assisted developer tools into one unified platform, helping developers understand code, identify potential bugs, generate test cases, debug issues, and improve code quality.
 
-| Area | Status | What is present |
-| --- | --- | --- |
-| Python API | Partial prototype | FastAPI routes for health, code explanation, test generation, and debugging are implemented. Explanation and debugging are mostly simple heuristics. |
-| Test generation | Prototype | A basic Python function-name matcher returns empty `pass` test stubs. It does not generate complete or validated tests. |
-| OpenAI integration | Not ready | An optional call is present in the backend, but the OpenAI SDK is not in the backend dependencies. Without an API key the explanation endpoint uses local pattern checks. |
-| React interface | Partial prototype | A code input, operation selector, and response display exist. The selector currently always submits to the explanation endpoint, and the development server has no API proxy configured. |
-| Rust CLI | Incomplete | Command names and placeholder output exist. The crate references Rust modules that are not present and is not ready to build or use. |
-| Rust server | Incomplete | Scaffolding and placeholder functions exist, but required modules are absent and server startup is not implemented. |
-| `dev.py` helper | Broken | The script currently contains invalid Python syntax in a nested string and cannot be run as documented. |
-| Tests and CI | Not present | No automated test suite or CI workflow is checked into this repository yet. |
+The project combines:
 
-These are prototype capabilities, not production-ready or end-to-end features. In particular, do not rely on the current debugging or test-generation output as a substitute for review or test execution.
+- **React (Frontend):** Unified web dashboard for developers.
+- **Python / FastAPI (Backend):** REST API for static analysis, test generation, debugging, and optional LLM orchestration.
+- **Rust (CLI Prototype):** Terminal-based interaction scaffold for future developer workflows.
+- **AI / LLM Integration:** Optional OpenAI-compatible provider support (`OPENAI_API_KEY`, `OPENAI_BASE_URL`, `OPENAI_MODEL`) with a deterministic local AST/heuristic analyzer fallback so the app works out-of-the-box without requiring API credentials.
 
-## Planned features and roadmap
+## 2. Problem Statement
 
-Work should first make the existing pieces reliable and connected:
+Software developers spend considerable time on repetitive tasks that slow down delivery:
 
-1. Add backend tests and clear request validation.
-2. Make frontend operations, API errors, and local API connectivity work end to end.
-3. Repair or simplify the Rust CLI scaffold and connect supported commands to the API.
-4. Improve AI integration behind a testable provider interface, with clear fallback behavior.
-5. Add broader language support, workflow integrations, and contributor-facing automation after the foundations are stable.
+1. **Understanding unfamiliar code:** Navigating complex functions, unfamiliar repositories, and legacy codebases.
+2. **Identifying bugs:** Spotting logical issues, anti-patterns, syntax errors, and risky constructs.
+3. **Writing test cases:** Building meaningful unit tests and edge-case coverage takes significant effort.
+4. **Debugging issues:** Constantly jumping between docs, debuggers, and AI assistants.
+5. **Fragmented developer tools:** Explanation, debugging, test generation, and quality checks live in disconnected tools.
+6. **Beginner friction:** Students and new developers often struggle to interpret errors and follow best practices.
 
-This is a proposed direction, not a promise that these features already exist or have a fixed delivery date. See [STARTER_ISSUES.md](STARTER_ISSUES.md) for scoped contributor tasks.
+## 3. Proposed Solution
 
-## Architecture overview
+DevFabric unifies core developer assistance workflows into one modular, open-source platform:
 
-The repository currently has separate prototype components. The intended HTTP connection from the React development server to the Python API is not configured, and the Rust crates are not functional services.
+1. **AI Code Understanding** — Submit source code to get structured breakdowns of functions, classes, imports, complexity, and behavior.
+2. **AI-Powered Bug Detection & Debugging** — Detect syntax errors (with line numbers), bare `except:` clauses, mutable default arguments, unsafe `eval()`/`exec()`, loose equality (`==`), and other pitfalls with suggested fixes.
+3. **Automated Test Generation** — Generate `pytest`-compatible test stubs (and Jest-style stubs for JS/TS) covering happy paths and edge cases.
+4. **Code Quality Assistance** — Surface actionable recommendations such as type hints, docstrings, error handling, and logging practices.
+5. **Developer Dashboard** — Clean React web interface to pick operations, switch languages (Python, JavaScript, TypeScript), load sample snippets, copy output, and inspect provider status.
+6. **Developer CLI (Roadmap / Prototype)** — Terminal-first workflow in `devfabric-cli/` to interact with the DevFabric API without leaving the command line.
+
+## 4. Overall Vision
+
+DevFabric's long-term vision is to evolve into a modular, community-driven AI developer ecosystem supporting multiple programming languages, LLM providers, editor integrations, and CI workflows—while staying approachable for students and open-source contributors.
+
+> *In one sentence: DevFabric brings AI-powered code understanding, debugging, test generation, and developer productivity tools together into one open-source platform.*
+
+## Architecture Overview
 
 ```text
-React interface (frontend/)
-  └── requests /api/ai/explain (no development proxy configured)
+React Dashboard (frontend/)
+  ├── Explain Code   ──POST──▶ /api/ai/explain
+  ├── Generate Tests ──POST──▶ /api/ai/generate-tests
+  └── Find Bugs      ──POST──▶ /api/ai/debug
+                                    │
+         Vercel Serverless Function (api/index.py)
+                     or local Uvicorn
+                                    │
+                         FastAPI Backend (backend/app.py)
+                           ├── Optional OpenAI-compatible LLM (via httpx)
+                           └── Deterministic Local AST / Heuristic Analyzer
 
-FastAPI application (backend/)
-  ├── /api/ai/explain
-  ├── /api/ai/generate-tests
-  ├── /api/ai/debug
-  └── /api/health
-
-Rust CLI and server (devfabric-cli/, devfabric-server/)
-  └── incomplete scaffolding; not connected or runnable
+Rust CLI & Server (devfabric-cli/, devfabric-server/)
+  └── Early-stage scaffolding (contributor roadmap)
 ```
 
-The API creates an in-memory SQLite database for each explanation request; it does not persist query history between requests or process restarts.
+## Implementation Status
 
-## Technology stack
+| Component | Status | Notes |
+| --- | --- | --- |
+| FastAPI Backend (`backend/app.py`) | Working | Supports `/`, `/api/health`, `/api/ai/explain`, `/api/ai/generate-tests`, `/api/ai/debug`, input validation, and structured debug output. |
+| Local Static Analyzer | Working | Uses Python `ast` (safe—never executes user code) plus JS/TS heuristics. Zero API key required. |
+| Optional LLM Integration | Working | OpenAI-compatible `/chat/completions` client via `httpx` (works with OpenAI, Groq, OpenRouter, Ollama, etc.). |
+| React Dashboard (`frontend/`) | Working | All 3 operations connected, language selector, sample snippets, copy output, error states, and responsive dark UI. |
+| Vercel Deployment (`api/index.py`, `vercel.json`) | Ready | Builds React frontend and deploys FastAPI as a Python serverless function under `/api/*`. |
+| Automated Tests & CI | Working | `pytest` suite in `backend/tests/test_api.py` and GitHub Actions workflow in `.github/workflows/ci.yml`. |
+| Rust CLI (`devfabric-cli/`) | Prototype | Duplicate `serde_json` dependency fixed; missing modules are tracked in [STARTER_ISSUES.md](STARTER_ISSUES.md). |
+| Rust Server (`devfabric-server/`) | Incomplete | Early scaffolding only; not wired into deployment. |
 
-Technology listed here is based on the checked-in source and dependency manifests:
-
-- **Backend:** Python, FastAPI, Pydantic, Uvicorn; requirements also list SQLAlchemy, aiosqlite, httpx, and python-dotenv.
-- **Frontend:** React 18, JavaScript/JSX, Create React App (`react-scripts`), and TypeScript packages.
-- **CLI prototype:** Rust 2021 with Tokio, reqwest, Serde, and other declared crates.
-- **Server prototype:** Rust 2021 with Actix Web, Tokio, Serde, and reqwest.
-
-PostgreSQL, Redis, Docker, and a working local LLM integration are not configured in this repository.
-
-## Repository structure
+## Repository Structure
 
 ```text
 .
-├── backend/                 FastAPI application and Python requirements
-├── frontend/                React application
-├── devfabric-cli/            Incomplete Rust CLI crate
-├── devfabric-server/         Incomplete Rust server crate
-├── .github/                  Issue templates and contributor guidance
-├── dev.py                    Broken project-generation experiment
-├── DEVFABRIC_LANDING_PAGE.md Early-stage project introduction
-├── DEVFABRIC_SWOC_APPLICATION.md
-├── STARTER_ISSUES.md         Proposed contributor issue roadmap
+├── api/
+│   └── index.py               # Vercel serverless entrypoint for FastAPI
+├── backend/
+│   ├── __init__.py
+│   ├── app.py                 # FastAPI application & analyzers
+│   ├── requirements.txt       # Runtime dependencies
+│   ├── requirements-dev.txt   # Runtime + pytest dependencies
+│   └── tests/
+│       └── test_api.py        # Backend unit/API tests
+├── frontend/
+│   ├── public/                # HTML entry
+│   ├── src/
+│   │   ├── App.jsx            # Main developer dashboard
+│   │   ├── App.css            # Dark theme & responsive styles
+│   │   └── index.js
+│   └── package.json           # React 18 + local API proxy
+├── devfabric-cli/             # Rust CLI prototype
+├── devfabric-server/          # Rust server scaffold
+├── .github/
+│   ├── ISSUE_TEMPLATE/        # Bug & feature templates
+│   ├── workflows/ci.yml       # GitHub Actions CI
+│   ├── CODE_OF_CONDUCT.md
+│   ├── CONTRIBUTING.md
+│   ├── GOOD_FIRST_ISSUE.md
+│   ├── PULL_REQUEST_TEMPLATE.md
+│   └── SECURITY.md
+├── .env.example               # Environment variable template
+├── dev.py                     # Safe environment check helper
+├── requirements.txt           # Root Python deps pointer for Vercel
+├── vercel.json                # Vercel build & routing config
+├── STARTER_ISSUES.md          # Proposed contributor issue roadmap
+├── LICENSE                    # MIT License
 └── README.md
 ```
 
-## Installation and setup
+## Installation and Setup
 
-The Python API and React development server can be started independently. The React interface is not yet connected to the API in local development; see [Current features and implementation status](#current-features-and-implementation-status).
+### Prerequisites
 
-### Backend
+- **Python** 3.10+ (3.12 recommended)
+- **Node.js** 18+ and **npm**
+- *(Optional)* **Rust & Cargo** if contributing to `devfabric-cli/`
 
-Requirements: Python 3.9 or newer and pip.
+You can quickly inspect your local environment with:
 
-From the repository root, create and activate a virtual environment, then install the checked-in requirements:
+```bash
+python dev.py
+```
+
+### 1. Backend (FastAPI)
+
+From the repository root:
 
 ```bash
 python -m venv .venv
 ```
 
-On macOS/Linux:
+Activate the virtual environment:
+
+- **Windows PowerShell:** `.\.venv\Scripts\Activate.ps1`
+- **macOS / Linux:** `source .venv/bin/activate`
+
+Install dependencies and start the API server:
 
 ```bash
-source .venv/bin/activate
+python -m pip install -r backend/requirements-dev.txt
+python -m uvicorn backend.app:app --reload
 ```
 
-On Windows PowerShell:
+The API runs at `http://127.0.0.1:8000` with interactive docs at `http://127.0.0.1:8000/docs`.
 
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
+### 2. Frontend (React)
 
-Then:
-
-```bash
-python -m pip install -r backend/requirements.txt
-python -m uvicorn app:app --app-dir backend --reload
-```
-
-The API listens on `http://127.0.0.1:8000` by default. Interactive API documentation is available at `http://127.0.0.1:8000/docs`.
-
-### Frontend
-
-Requirements: Node.js and npm. From the repository root:
+In a separate terminal:
 
 ```bash
 cd frontend
@@ -138,81 +176,75 @@ npm install
 npm start
 ```
 
-Create React App opens the interface at `http://localhost:3000`. As noted above, its `/api/...` request is not proxied to the API, so submitting the form will not currently reach the backend through this development setup.
+Open `http://localhost:3000`. The Create React App dev server automatically proxies `/api/*` requests to `http://127.0.0.1:8000`.
 
-## Environment variable configuration
+### 3. Run Tests
 
-The backend reads these variables directly from the process environment. The `python-dotenv` dependency is present, but the application does not load a `.env` file.
+```bash
+pytest -v
+```
 
-| Variable | Default | Purpose and status |
+## Environment Variables
+
+Copy `.env.example` to `.env` for local configuration:
+
+| Variable | Default | Description |
 | --- | --- | --- |
-| `DEVFABRIC_API_HOST` | `127.0.0.1` | Host used by the backend when run as a script. |
-| `DEVFABRIC_API_PORT` | `8000` | Port used by the backend when run as a script. |
-| `DEVFABRIC_DEBUG` | `False` | Enables Uvicorn reload when the backend is run as a script. |
-| `OPENAI_API_KEY` | Unset | Recognized by an unfinished optional backend integration. The OpenAI client package is not declared, so this is not a supported working integration. |
-| `DEVFABRIC_API_URL` | `http://localhost:8000` | Read by incomplete Rust CLI scaffolding; the CLI crate currently does not build. |
-| `DEVFABRIC_API_KEY` | Unset | Read by incomplete Rust CLI scaffolding; no API-key behavior is implemented. |
+| `DEVFABRIC_API_HOST` | `127.0.0.1` | Host used when running `backend/app.py` directly. |
+| `DEVFABRIC_API_PORT` | `8000` | Port used when running `backend/app.py` directly. |
+| `DEVFABRIC_DEBUG` | `False` | Enables Uvicorn auto-reload when running `backend/app.py` directly. |
+| `CORS_ORIGINS` | `*` | Comma-separated allowed CORS origins. |
+| `OPENAI_API_KEY` | *(unset)* | Optional API key for any OpenAI-compatible LLM provider. Leave unset to use the built-in local analyzer. |
+| `OPENAI_BASE_URL` | `https://api.openai.com/v1` | Base URL for OpenAI-compatible endpoints (OpenAI, Groq, OpenRouter, Ollama, etc.). |
+| `OPENAI_MODEL` | `gpt-4o-mini` | Model name sent to the configured LLM provider. |
+| `DEVFABRIC_API_URL` | `http://127.0.0.1:8000` | Target backend URL for the Rust CLI prototype. |
 
-When using the documented `uvicorn` command, host and port are controlled by Uvicorn command-line options rather than the script-only `DEVFABRIC_API_HOST` and `DEVFABRIC_API_PORT` settings.
+## Deploying to Vercel
 
-## Example usage
+DevFabric is pre-configured for single-repository deployment on **Vercel** (`vercel.json` + `api/index.py` + `requirements.txt`):
 
-With the backend running, query its implemented explanation endpoint directly:
+1. Push this repository to GitHub.
+2. Go to [vercel.com/new](https://vercel.com/new) and import `deepikagandla7456/devfabric`.
+3. Leave the **Root Directory** as `./` — Vercel will automatically read `vercel.json`:
+   - **Frontend:** builds `frontend/` and serves `frontend/build/`
+   - **Backend:** deploys `api/index.py` as a Python serverless function for `/api/*`
+4. *(Optional)* In **Project Settings → Environment Variables**, add `OPENAI_API_KEY`, `OPENAI_BASE_URL`, and `OPENAI_MODEL` if you want live LLM responses. Without them, DevFabric runs seamlessly using its built-in local static analyzer.
+5. Click **Deploy**!
+
+## API Endpoints
+
+| Method | Path | Description |
+| --- | --- | --- |
+| `GET` | `/` | Service metadata and endpoint directory |
+| `GET` | `/api/health` | Health check status and version |
+| `POST` | `/api/ai/explain` | Code breakdown and quality suggestions |
+| `POST` | `/api/ai/generate-tests` | Unit test stub generation (`pytest` / `jest`) |
+| `POST` | `/api/ai/debug` | Bug detection, syntax checks, and fix suggestions |
+
+Example request:
 
 ```bash
 curl -X POST http://127.0.0.1:8000/api/ai/explain \
   -H "Content-Type: application/json" \
-  -d '{"code":"def add(a, b):\n    return a + b","query":"explain","context":""}'
+  -d '{"code":"def add(a, b):\n    return a + b","query":"explain","language":"python","context":""}'
 ```
 
-The response contains an `analysis`, `suggestions`, and `metadata`. Without the unavailable OpenAI dependency, the analysis is based on simple pattern checks; it is not an AI-generated explanation. Other available endpoints are documented at `/docs`.
+## How to Contribute
 
-In Windows PowerShell, the same request can be sent with:
+We welcome first-time and experienced contributors—especially participants of **[Social Winter of Code (SWoC)](https://www.swoc.in/)**!
 
-```powershell
-$body = @{
-  code = "def add(a, b):`n    return a + b"
-  query = "explain"
-  context = ""
-} | ConvertTo-Json
+1. Read [CONTRIBUTING.md](.github/CONTRIBUTING.md) and our [Code of Conduct](.github/CODE_OF_CONDUCT.md).
+2. Browse [STARTER_ISSUES.md](STARTER_ISSUES.md) and [good first issue guidance](.github/GOOD_FIRST_ISSUE.md) for scoped task ideas.
+3. Fork the repo, create a branch, add tests where applicable, and open a pull request using the [PR template](.github/PULL_REQUEST_TEMPLATE.md).
 
-Invoke-RestMethod `
-  -Uri "http://127.0.0.1:8000/api/ai/explain" `
-  -Method Post `
-  -ContentType "application/json" `
-  -Body $body
-```
+## Maintainer & Community
 
-## How to contribute
-
-Contributions are welcome in frontend development, backend engineering, AI integration, Rust tooling, testing, and documentation. Start with [CONTRIBUTING.md](.github/CONTRIBUTING.md), review [good first issue guidance](.github/GOOD_FIRST_ISSUE.md), and check the proposed tasks in [STARTER_ISSUES.md](STARTER_ISSUES.md). The starter list is a roadmap, not a list of already-open GitHub issues.
-
-Before starting substantial work, open or comment on a GitHub issue so the scope can be agreed. Use the repository’s GitHub Issues to ask project questions or report problems.
-
-## Good first issues
-
-Some approachable starting points include:
-
-- Display useful network and API error states in the existing React form.
-- Add focused tests for the existing API health and heuristic behavior.
-- Improve API and local setup documentation based on a fresh checkout.
-
-See [STARTER_ISSUES.md](STARTER_ISSUES.md) for descriptions, acceptance criteria, prerequisites, and estimates.
-
-## Development guidelines
-
-- Keep changes focused and explain the problem they solve.
-- Do not commit credentials, private code, or generated build artifacts.
-- Update documentation when setup or behavior changes.
-- Add tests for changed behavior where test infrastructure supports them; otherwise document the manual checks performed.
-- Be explicit when behavior is heuristic, incomplete, or dependent on an external service.
-
-See [CONTRIBUTING.md](.github/CONTRIBUTING.md) for the contribution workflow and current validation guidance.
-
-## Project maintainers
-
-No maintainer roster or project contact address is checked into this repository. For questions, use the repository’s GitHub Issues and tag the repository owner, [@deepikagandla7456](https://github.com/deepikagandla7456), where appropriate. Please see [SECURITY.md](.github/SECURITY.md) for reporting security concerns.
+- **Project Admin:** [@deepikagandla7456](https://github.com/deepikagandla7456)
+- **Program:** [Social Winter of Code (SWoC)](https://www.swoc.in/)
+- **Issues & Discussions:** [GitHub Issues](https://github.com/deepikagandla7456/devfabric/issues)
+- **Pull Requests:** [GitHub Pull Requests](https://github.com/deepikagandla7456/devfabric/pulls)
+- **Security:** Please see [SECURITY.md](.github/SECURITY.md)
 
 ## License
 
-No license file or confirmed license is present in the repository. The project license needs to be selected and added by the project owner before contributors can be told that reuse or contribution is covered by a particular open-source license.
+This project is licensed under the **MIT License** — see [LICENSE](LICENSE) for details.
