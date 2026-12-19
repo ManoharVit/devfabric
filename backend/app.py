@@ -117,8 +117,7 @@ app = FastAPI(
     title="DevFabric AI Platform",
     description=(
         "Open-source AI-powered Developer Experience Platform for code understanding, "
-        "debugging assistance, test generation, and code quality checks. "
-        "Selected for Social Winter of Code (SWoC)."
+        "debugging assistance, test generation, and code quality checks."
     ),
     version=APP_VERSION,
     docs_url="/docs",
@@ -142,7 +141,6 @@ async def root():
         "name": "DevFabric AI Platform",
         "version": APP_VERSION,
         "status": "running",
-        "program": "Social Winter of Code (https://www.swoc.in/)",
         "llm_configured": bool(OPENAI_API_KEY),
         "docs": "/docs",
         "endpoints": {

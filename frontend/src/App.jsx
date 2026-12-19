@@ -166,15 +166,7 @@ function App() {
 
   return (
     <div className="app">
-      <header className="hero">
-        <a
-          className="swoc-badge"
-          href="https://www.swoc.in/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Selected for Social Winter of Code (SWoC)
-        </a>
+      <header className="hero" id="top">
         <h1>DevFabric</h1>
         <p className="subtitle">
           Open-source AI-powered Developer Experience Platform for code understanding,
@@ -183,7 +175,7 @@ function App() {
       </header>
 
       <main className="container">
-        <section className="card">
+        <section className="card" id="operations">
           <div className="card-header">
             <h2>1. Choose Operation</h2>
           </div>
@@ -333,20 +325,87 @@ function App() {
       </main>
 
       <footer className="footer">
-        <p>
-          DevFabric &bull; MIT Licensed &bull; Built for{' '}
-          <a href="https://www.swoc.in/" target="_blank" rel="noopener noreferrer">
-            Social Winter of Code
-          </a>{' '}
-          &bull;{' '}
-          <a
-            href="https://github.com/deepikagandla7456/devfabric"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GitHub
-          </a>
-        </p>
+        <div className="footer-inner">
+          <div className="footer-brand">
+            <a className="footer-logo" href="#top">
+              DevFabric
+            </a>
+            <p>
+              Open-source tools for understanding code, finding bugs, and generating tests.
+            </p>
+          </div>
+
+          <nav className="footer-grid" aria-label="Footer">
+            <div className="footer-column">
+              <h2>Tools</h2>
+              <ul>
+                {OPERATIONS.map((op) => (
+                  <li key={op.id}>
+                    <a
+                      href="#operations"
+                      onClick={() => setOperation(op.id)}
+                    >
+                      {op.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="footer-column">
+              <h2>Community</h2>
+              <ul>
+                <li>
+                  <a
+                    href="https://github.com/deepikagandla7456/devfabric"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    GitHub repository
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://github.com/deepikagandla7456/devfabric/blob/main/.github/CONTRIBUTING.md"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Contributing
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://github.com/deepikagandla7456/devfabric/issues"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Report an issue
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div className="footer-column">
+              <h2>Resources</h2>
+              <ul>
+                <li>
+                  <a href="/docs" target="_blank" rel="noopener noreferrer">
+                    API documentation
+                  </a>
+                </li>
+                <li>
+                  <a href="/api/health" target="_blank" rel="noopener noreferrer">
+                    API health
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </nav>
+
+          <div className="footer-bottom">
+            <p>&copy; {new Date().getFullYear()} DevFabric &mdash; Open source.</p>
+          </div>
+        </div>
       </footer>
     </div>
   );

@@ -16,7 +16,7 @@ def test_root_endpoint():
     data = response.json()
     assert data["status"] == "running"
     assert "endpoints" in data
-    assert "swoc.in" in data["program"]
+    assert "program" not in data
 
 
 def test_health_endpoint():
