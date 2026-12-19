@@ -239,6 +239,7 @@ We welcome first-time and experienced contributors—especially participants of 
 
 ## Maintainer & Community
 
+<<<<<<< HEAD
 - **Project Admin:** [@deepikagandla7456](https://github.com/deepikagandla7456)
 - **Program:** [Social Winter of Code (SWoC)](https://www.swoc.in/)
 - **Issues & Discussions:** [GitHub Issues](https://github.com/deepikagandla7456/devfabric/issues)
@@ -248,3 +249,38 @@ We welcome first-time and experienced contributors—especially participants of 
 ## License
 
 This project is licensed under the **MIT License** — see [LICENSE](LICENSE) for details.
+=======
+## How to contribute
+
+Contributions are welcome in frontend development, backend engineering, AI integration, Rust tooling, testing, and documentation. Start with [CONTRIBUTING.md](.github/CONTRIBUTING.md), review [good first issue guidance](.github/GOOD_FIRST_ISSUE.md), and check the proposed tasks in [STARTER_ISSUES.md](STARTER_ISSUES.md). The starter list is a roadmap, not a list of already-open GitHub issues.
+
+Before starting substantial work, open or comment on a GitHub issue so the scope can be agreed. Use the repository’s GitHub Issues to ask project questions or report problems.
+
+## Good first issues
+
+Some approachable starting points include:
+
+- Display useful network and API error states in the existing React form.
+- Add focused tests for the existing API health and heuristic behavior.
+- Improve API and local setup documentation based on a fresh checkout.
+
+See [STARTER_ISSUES.md](STARTER_ISSUES.md) for descriptions, acceptance criteria, prerequisites, and estimates.
+
+## Development guidelines
+
+- Keep changes focused and explain the problem they solve.
+- Do not commit credentials, private code, or generated build artifacts.
+- Update documentation when setup or behavior changes.
+- Add tests for changed behavior where test infrastructure supports them; otherwise document the manual checks performed.
+- Be explicit when behavior is heuristic, incomplete, or dependent on an external service.
+
+See [CONTRIBUTING.md](.github/CONTRIBUTING.md) for the contribution workflow and current validation guidance.
+
+## Project maintainers
+
+For questions, use the repository’s GitHub Issues and tag the repository owner, [@deepikagandla7456](https://github.com/deepikagandla7456), where appropriate. Please see [SECURITY.md](.github/SECURITY.md) for reporting security concerns.
+
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+>>>>>>> 5ef772a30c02ddd1ed1b9cd7d695df80da77d776
