@@ -67,7 +67,7 @@ React Dashboard (frontend/)
   ├── Generate Tests ──POST──▶ /api/ai/generate-tests
   └── Find Bugs      ──POST──▶ /api/ai/debug
                                     │
-         Vercel Serverless Function (api/index.py)
+         Vercel Backend Service (backend/app.py)
                      or local Uvicorn
                                     │
                          FastAPI Backend (backend/app.py)
@@ -86,7 +86,7 @@ Rust CLI & Server (devfabric-cli/, devfabric-server/)
 | Local Static Analyzer | Working | Uses Python `ast` (safe—never executes user code) plus JS/TS heuristics. Zero API key required. |
 | Optional LLM Integration | Working | OpenAI-compatible `/chat/completions` client via `httpx` (works with OpenAI, Groq, OpenRouter, Ollama, etc.). |
 | React Dashboard (`frontend/`) | Working | All 3 operations connected, language selector, sample snippets, copy output, error states, and responsive dark UI. |
-| Vercel Deployment (`api/index.py`, `vercel.json`) | Ready | Builds React frontend and deploys FastAPI as a Python serverless function under `/api/*`. |
+| Vercel Deployment (`vercel.json`) | Ready | Builds React and FastAPI as separate services in one Vercel project, routing `/api/*` to FastAPI. |
 | Automated Tests & CI | Working | `pytest` suite in `backend/tests/test_api.py` and GitHub Actions workflow in `.github/workflows/ci.yml`. |
 | Rust CLI (`devfabric-cli/`) | Prototype | Duplicate `serde_json` dependency fixed; missing modules are tracked in [STARTER_ISSUES.md](STARTER_ISSUES.md). |
 | Rust Server (`devfabric-server/`) | Incomplete | Early scaffolding only; not wired into deployment. |
@@ -96,7 +96,7 @@ Rust CLI & Server (devfabric-cli/, devfabric-server/)
 ```text
 .
 ├── api/
-│   └── index.py               # Vercel serverless entrypoint for FastAPI
+│   └── index.py               # Legacy Vercel single-function entrypoint
 ├── backend/
 │   ├── __init__.py
 │   ├── app.py                 # FastAPI application & analyzers
@@ -202,14 +202,14 @@ Copy `.env.example` to `.env` for local configuration:
 <<<<<<< HEAD
 ## Deploying to Vercel
 
-DevFabric is pre-configured for single-repository deployment on **Vercel** (`vercel.json` + `api/index.py` + `requirements.txt`):
+DevFabric is pre-configured as one **Vercel project** with two services (`vercel.json`):
 
 1. Push this repository to GitHub.
 2. Go to [vercel.com/new](https://vercel.com/new) and import `deepikagandla7456/devfabric`.
-3. Leave the **Root Directory** as `./` — Vercel will automatically read `vercel.json`:
-   - **Frontend:** builds `frontend/` and serves `frontend/build/`
-   - **Backend:** deploys `api/index.py` as a Python serverless function for `/api/*`
-   - The install command installs the root Python `requirements.txt` and the frontend npm dependencies; keep this command if you customize the deployment.
+3. Keep the **Root Directory** as `./`. Vercel reads `vercel.json` and builds each service from its own directory:
+   - **Frontend:** `frontend/`, detected from its React package.
+   - **Backend:** `backend/`, using `app:app` and `backend/requirements.txt`.
+   - Requests to `/api` and `/api/*` are routed to FastAPI; other paths are routed to React.
 4. *(Optional)* In **Project Settings → Environment Variables**, add `OPENAI_API_KEY`, `OPENAI_BASE_URL`, and `OPENAI_MODEL` if you want live LLM responses. Without them, DevFabric runs seamlessly using its built-in local static analyzer.
 5. Click **Deploy**!
 
