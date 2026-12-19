@@ -123,7 +123,7 @@ Rust CLI & Server (devfabric-cli/, devfabric-server/)
 │   └── SECURITY.md
 ├── .env.example               # Environment variable template
 ├── dev.py                     # Safe environment check helper
-├── requirements.txt           # Root Python deps pointer for Vercel
+├── requirements.txt           # Python runtime dependencies for Vercel
 ├── vercel.json                # Vercel build & routing config
 ├── STARTER_ISSUES.md          # Proposed contributor issue roadmap
 ├── LICENSE                    # MIT License
@@ -208,6 +208,7 @@ DevFabric is pre-configured for single-repository deployment on **Vercel** (`ver
 3. Leave the **Root Directory** as `./` — Vercel will automatically read `vercel.json`:
    - **Frontend:** builds `frontend/` and serves `frontend/build/`
    - **Backend:** deploys `api/index.py` as a Python serverless function for `/api/*`
+   - Keep runtime Python dependencies listed directly in the root `requirements.txt` so Vercel bundles them with the function.
 4. *(Optional)* In **Project Settings → Environment Variables**, add `OPENAI_API_KEY`, `OPENAI_BASE_URL`, and `OPENAI_MODEL` if you want live LLM responses. Without them, DevFabric runs seamlessly using its built-in local static analyzer.
 5. Click **Deploy**!
 
