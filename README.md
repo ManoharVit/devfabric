@@ -199,18 +199,6 @@ Copy `.env.example` to `.env` for local configuration:
 | `OPENAI_MODEL` | `gpt-4o-mini` | Model name sent to the configured LLM provider. |
 | `DEVFABRIC_API_URL` | `http://127.0.0.1:8000` | Target backend URL for the Rust CLI prototype. |
 
-## Deploying to Vercel
-
-DevFabric is pre-configured for single-repository deployment on **Vercel** (`vercel.json` + `api/index.py` + `requirements.txt`):
-
-1. Push this repository to GitHub.
-2. Go to [vercel.com/new](https://vercel.com/new) and import `deepikagandla7456/devfabric`.
-3. Leave the **Root Directory** as `./` — Vercel will automatically read `vercel.json`:
-   - **Frontend:** builds `frontend/` and serves `frontend/build/`
-   - **Backend:** deploys `api/index.py` as a Python serverless function for `/api/*`
-4. *(Optional)* In **Project Settings → Environment Variables**, add `OPENAI_API_KEY`, `OPENAI_BASE_URL`, and `OPENAI_MODEL` if you want live LLM responses. Without them, DevFabric runs seamlessly using its built-in local static analyzer.
-5. Click **Deploy**!
-
 ## API Endpoints
 
 | Method | Path | Description |
