@@ -209,7 +209,7 @@ DevFabric is pre-configured for single-repository deployment on **Vercel** (`ver
 3. Leave the **Root Directory** as `./` — Vercel will automatically read `vercel.json`:
    - **Frontend:** builds `frontend/` and serves `frontend/build/`
    - **Backend:** deploys `api/index.py` as a Python serverless function for `/api/*`
-   - Keep runtime Python dependencies listed directly in the root `requirements.txt` so Vercel bundles them with the function.
+   - The install command installs the root Python `requirements.txt` and the frontend npm dependencies; keep this command if you customize the deployment.
 4. *(Optional)* In **Project Settings → Environment Variables**, add `OPENAI_API_KEY`, `OPENAI_BASE_URL`, and `OPENAI_MODEL` if you want live LLM responses. Without them, DevFabric runs seamlessly using its built-in local static analyzer.
 5. Click **Deploy**!
 
