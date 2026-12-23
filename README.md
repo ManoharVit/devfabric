@@ -92,8 +92,10 @@ cd devfabric
 From the repository root, install the Python and frontend dependencies:
 
 ```bash
-python -m pip install -r requirements.txt
-npm install --prefix frontend
+pip install -r requirements.txt
+cd frontend
+npm install
+cd ..
 ```
 
 ### 3. Configure optional environment variables
