@@ -5,8 +5,8 @@
       "root": "frontend/"
     },
     "backend": {
-      "root": "backend/",
-      "entrypoint": "app:app"
+      "root": "./",
+      "entrypoint": "backend.app:app"
     }
   },
   "rewrites": [
