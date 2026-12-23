@@ -51,7 +51,7 @@ python -m venv .venv
 
 ```bash
 python -m pip install -r requirements.txt
-python -m uvicorn backend.app:app --reload
+python -m uvicorn app:app --reload
 ```
 
 The API runs at `http://127.0.0.1:8000`; its interactive documentation is at `http://127.0.0.1:8000/docs`.
@@ -77,7 +77,7 @@ Open `http://localhost:3000`. The frontend development server proxies API reques
 - Check the changes relevant to your work before opening a pull request. The project's CI checks are:
 
   ```bash
-  python -m compileall -q backend api dev.py
+  python -m compileall -q app.py backend api dev.py
   pytest -v
   cd frontend
   npm run build

@@ -2,110 +2,144 @@
 
 # DevFabric
 
-**An open-source developer experience platform for understanding code, finding bugs, and generating tests**
+### Understand code. Find potential issues. Create test starting points.
+
+An open-source developer experience platform for working with code more clearly.
+
+[GitHub repository](https://github.com/deepikagandla7456/devfabric) ·
+[Issues and ideas](https://github.com/deepikagandla7456/devfabric/issues) ·
+[Contribute](CONTRIBUTING.md)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Program: SWoC](https://img.shields.io/badge/SWoC-Selected%20Project-orange.svg)](https://www.swoc.in/)
-[![Backend: FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688.svg)](backend/app.py)
+[![Backend: FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688.svg)](app.py)
 [![Frontend: React](https://img.shields.io/badge/Frontend-React%2018-61dafb.svg)](frontend/)
 
-[Quick start](#quick-start) | [Features](#features) | [API](#api) | [Contributing](#contributing)
-
 </div>
+
+> DevFabric provides code-analysis suggestions and test snippets, not guaranteed-correct answers. Review results before relying on them.
+
+> **Program update:** DevFabric has been selected for [Social Winter of Code (SWoC)](https://www.swoc.in/). Issue-level names and criteria will be added when they are announced.
 
 ---
 
 ## About DevFabric
 
-DevFabric brings practical code-assistance tools together in one web application. Developers can submit a code snippet to get an explanation, review potential issues, or generate test starting points. The project includes a React frontend, a Python/FastAPI backend, and early Rust CLI and server scaffolding.
+DevFabric brings code explanation, potential bug detection, and test generation into one web application. The project has a React frontend and a Python/FastAPI backend, with Rust CLI and server scaffolding for future development.
 
-DevFabric is an evolving open-source project selected for [Social Winter of Code (SWoC)](https://www.swoc.in/). Contributions to the application, tests, tooling, and documentation are welcome.
+The built-in analyzer uses local code inspection and heuristics. An optional OpenAI-compatible provider can be configured for LLM responses.
 
-## Features
+## What DevFabric aims to do
 
-- **Explain code:** Review code structure, functions, classes, and improvement suggestions.
-- **Find potential bugs:** Surface selected syntax issues, common pitfalls, and anti-patterns.
-- **Generate test starting points:** Create basic test snippets for supported code.
-- **Use the web dashboard:** Choose an operation and language, load sample code, and review or copy results.
-- **Choose local or provider-assisted analysis:** The built-in analysis works without an API key. An optional OpenAI-compatible provider can be configured for LLM responses.
+- Help developers understand unfamiliar code and its structure.
+- Highlight selected syntax problems, common pitfalls, and anti-patterns.
+- Generate test snippets that developers can review and adapt.
+- Make these tools straightforward to run, test, and improve collaboratively.
+- Explore optional LLM integrations while keeping their configuration clear.
 
-Analysis is heuristic unless an LLM provider is configured. Treat the output and generated tests as suggestions, and review them before relying on them.
+## How it works
 
-## Technology
+1. Choose **Explain Code**, **Find Bugs**, or **Generate Tests** in the dashboard.
+2. Select Python, JavaScript, or TypeScript, then enter code or load a sample.
+3. The frontend sends the request to the FastAPI backend.
+4. Review, copy, and verify the returned analysis or test suggestions.
 
-- **Frontend:** React 18 and Create React App
-- **Backend:** Python, FastAPI, Pydantic, and Uvicorn
-- **Optional LLM provider:** OpenAI-compatible chat completions endpoint
-- **Tests:** pytest and GitHub Actions
-- **Rust:** CLI and server scaffolding for future development
+## Current capabilities
 
-## Quick start
+- A React dashboard connected to the backend's explain, debug, and test-generation endpoints.
+- Local analysis that works without an LLM API key.
+- Optional OpenAI-compatible chat completions integration.
+- Backend tests and a GitHub Actions workflow for backend checks and frontend builds.
+- Early Rust CLI and server scaffolding; these are not yet part of the main application workflow.
+
+## Contributor opportunities
+
+Contributors can help improve frontend error handling, backend behavior and tests, analysis quality, optional provider integrations, Rust tooling, and project documentation.
+
+See the [good first issue guide](.github/GOOD_FIRST_ISSUE.md) and [open issues](https://github.com/deepikagandla7456/devfabric/issues) for ways to get started.
+
+### Issue levels
+
+Official issue-level labels and criteria have not been announced for the repository yet. **Level guidance is coming soon.** Until then, use each issue's description to understand its scope and ask for clarification if needed.
+
+## Get involved
+
+1. Read the [contribution guide](CONTRIBUTING.md) and [Code of Conduct](CODE_OF_CONDUCT.md).
+2. Browse open issues and choose a task that matches your interests.
+3. Comment on the issue and wait for maintainer assignment before starting work.
+4. Make a focused change, run the relevant checks, and open a pull request that links the issue.
+
+For setup instructions, branch workflow, and pull request expectations, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Getting started
+
+Follow these steps to run DevFabric locally.
 
 ### Prerequisites
 
-- Python 3.10 or newer
-- Node.js 18 or newer and npm
-- Rust and Cargo only if working on the Rust crates
+- [Python](https://www.python.org/) 3.10 or newer
+- [Node.js](https://nodejs.org/) 18 or newer and npm
+- [Git](https://git-scm.com/)
 
-### 1. Start the backend
+### 1. Clone the repository
 
-From the repository root, install the Python dependencies and start FastAPI:
+```bash
+git clone https://github.com/deepikagandla7456/devfabric.git
+cd devfabric
+```
+
+### 2. Install dependencies
+
+From the repository root, install the Python and frontend dependencies:
 
 ```bash
 python -m pip install -r requirements.txt
-python -m uvicorn backend.app:app --reload
+npm install --prefix frontend
 ```
 
-The API is available at `http://127.0.0.1:8000`. Interactive API documentation is at `http://127.0.0.1:8000/docs`.
+### 3. Configure optional environment variables
 
-### 2. Start the frontend
-
-In a separate terminal:
+DevFabric runs without an LLM API key using its built-in analyzer. If you want to configure an OpenAI-compatible provider, create `.env` from `.env.example`:
 
 ```bash
-cd frontend
-npm install
-npm start
+cp .env.example .env
 ```
 
-Open `http://localhost:3000`. The frontend development server proxies API requests to the local backend.
+On Windows PowerShell, use:
 
-### 3. Run tests
+```powershell
+Copy-Item .env.example .env
+```
 
-From the repository root:
+Then add your provider key and settings to `.env`. Keep the key on the backend; do not put it in frontend variables or commit `.env`.
+
+### 4. Start the app
+
+Start the frontend and backend together with one command from the repository root:
 
 ```bash
-pytest -v
+python dev.py --run
 ```
 
-The CI workflow also runs a Python compile check and builds the frontend:
+Open `http://localhost:3000` to use DevFabric. The API runs at `http://127.0.0.1:8000`, and its interactive documentation is at `http://127.0.0.1:8000/docs`. Press **Ctrl+C** in the terminal to stop both services.
 
-```bash
-python -m compileall -q backend api dev.py
-cd frontend
-npm run build
-```
-
-## API
+## API endpoints
 
 | Method | Endpoint | Purpose |
 | --- | --- | --- |
-| `GET` | `/` | Service information and available endpoints |
+| `GET` | `/` | Service information and endpoint list |
 | `GET` | `/api/health` | Health and version information |
-| `POST` | `/api/ai/explain` | Explain submitted code and return suggestions |
-| `POST` | `/api/ai/generate-tests` | Generate test snippets for submitted code |
-| `POST` | `/api/ai/debug` | Report selected potential issues and suggestions |
+| `POST` | `/api/ai/explain` | Explain code and return quality suggestions |
+| `POST` | `/api/ai/debug` | Report selected potential issues |
+| `POST` | `/api/ai/generate-tests` | Generate test snippets |
 
-The API accepts Python, JavaScript, and TypeScript code for analysis. See the interactive documentation at `/docs` for request and response schemas.
+The API accepts Python, JavaScript, and TypeScript code. See `/docs` for request and response schemas.
 
-## Configuration
-
-Copy `.env.example` to `.env` to configure the backend. The LLM settings are optional; without an API key, the built-in local analyzer is used.
+## Optional backend environment variables
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `DEVFABRIC_API_HOST` | `127.0.0.1` | Backend host when running the app directly |
-| `DEVFABRIC_API_PORT` | `8000` | Backend port when running the app directly |
+| `DEVFABRIC_API_HOST` | `127.0.0.1` | Host for direct backend startup |
+| `DEVFABRIC_API_PORT` | `8000` | Port for direct backend startup |
 | `DEVFABRIC_DEBUG` | `False` | Enables reload in the direct-run configuration |
 | `CORS_ORIGINS` | `*` | Comma-separated allowed browser origins |
 | `OPENAI_API_KEY` | *(unset)* | Optional key for an OpenAI-compatible provider |
@@ -115,31 +149,24 @@ Copy `.env.example` to `.env` to configure the backend. The LLM settings are opt
 
 Do not commit `.env` files or credentials.
 
+## Important notes
+
+- Locally generated analysis is heuristic and may miss issues or produce suggestions that do not fit your code.
+- Generated tests are starting points and should be checked and run before use.
+- If an LLM provider is configured, submitted code may be sent to that provider. Do not submit secrets or code you are not authorized to share.
+- Optional AI output is not proof that code is correct, secure, or production-ready.
+
 ## Deployment
 
-The repository includes a Vercel configuration in [`vercel.json`](vercel.json) for the frontend and backend services. To deploy, import `deepikagandla7456/devfabric` in Vercel and configure any required environment variables in the Vercel project settings. LLM credentials are optional.
-
-## Contributing
-
-New to the project? Start by reading [`CONTRIBUTING.md`](CONTRIBUTING.md), then review the [good first issue guide](.github/GOOD_FIRST_ISSUE.md) and [open GitHub issues](https://github.com/deepikagandla7456/devfabric/issues).
-
-1. Choose an issue and ask to be assigned before you begin work.
-2. Follow the contribution guide to fork the repository, set up your environment, and run relevant checks.
-3. Open a focused pull request that links the issue and explains how you tested your changes.
-
-### Issue levels
-
-Issue level labels and their definitions are **coming soon**. Until they are published, use each issue's description to understand its scope and ask for clarification if needed.
-
-See the [`CONTRIBUTING.md`](CONTRIBUTING.md) guide for program-specific pull request requirements.
+The repository includes a Vercel configuration in [`vercel.json`](vercel.json) for the frontend and backend services. Deployment requires importing the repository into Vercel and configuring any environment variables you need. LLM credentials are optional.
 
 ## Project layout
 
 ```text
 .
 ├── api/                      # API entry point
+├── app.py                    # FastAPI application and analysis logic
 ├── backend/
-│   ├── app.py                # FastAPI application and analysis logic
 │   └── tests/                # Backend tests
 ├── frontend/                 # React web application
 ├── devfabric-cli/            # Rust CLI scaffold
@@ -151,18 +178,16 @@ See the [`CONTRIBUTING.md`](CONTRIBUTING.md) guide for program-specific pull req
 ├── CONTRIBUTING.md
 ├── CODE_OF_CONDUCT.md
 ├── SECURITY.md
-├── vercel.json
-└── README.md
+└── vercel.json
 ```
 
 ## Maintainer and community
 
 - **Repository owner:** [@deepikagandla7456](https://github.com/deepikagandla7456)
-- **Repository:** [deepikagandla7456/devfabric](https://github.com/deepikagandla7456/devfabric)
 - **Issues:** [GitHub Issues](https://github.com/deepikagandla7456/devfabric/issues)
 - **Pull requests:** [GitHub Pull Requests](https://github.com/deepikagandla7456/devfabric/pulls)
-- **Community standards:** [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) and [`SECURITY.md`](SECURITY.md)
+- **Security:** See [SECURITY.md](SECURITY.md).
 
 ## License
 
-DevFabric is licensed under the [MIT License](LICENSE).
+DevFabric is available under the [MIT License](LICENSE).

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""DevFabric Backend - FastAPI AI Developer Experience Platform.
+"""DevFabric API - FastAPI AI Developer Experience Platform.
 
 Supports both optional OpenAI-compatible LLM providers (configured via
 environment variables) and a deterministic local static analyzer fallback

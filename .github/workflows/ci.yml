@@ -23,7 +23,7 @@ jobs:
         run: python -m pip install -r requirements.txt
 
       - name: Compile check
-        run: python -m compileall -q backend api dev.py
+        run: python -m compileall -q app.py backend api dev.py
 
       - name: Run pytest
         run: pytest -v
