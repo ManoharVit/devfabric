@@ -6,8 +6,8 @@ Thank you for your interest in contributing to **DevFabric**! DevFabric is an op
 
 If you are new to the project, follow these steps first:
 
-1. Read the project overview and setup instructions in the [README](../README.md).
-2. Browse the [good first issue guide](GOOD_FIRST_ISSUE.md) and [open issues](https://github.com/deepikagandla7456/devfabric/issues). Choose one issue that matches your interests and experience.
+1. Read the project overview and setup instructions in the [README](README.md).
+2. Browse the [good first issue guide](.github/GOOD_FIRST_ISSUE.md) and [open issues](https://github.com/deepikagandla7456/devfabric/issues). Choose one issue that matches your interests and experience.
 3. Read the issue carefully. If anything is unclear, ask questions in the issue before changing code. Check that nobody else is already working on it.
 4. Comment **"assign me"** on the issue and wait until a maintainer assigns it to you. **Do not start implementation or submit a pull request before you are assigned.**
 5. Once assigned, work only on the issue's agreed scope. If you want to make a substantial change that does not have an issue, open an issue and discuss it with a maintainer first.
@@ -106,7 +106,7 @@ Open `http://localhost:3000`. The frontend development server proxies API reques
    git push -u origin feat/short-issue-description
    ```
 
-4. Open a pull request against the `main` branch of `deepikagandla7456/devfabric`. Fill out the [pull request template](PULL_REQUEST_TEMPLATE.md), explain what you changed, describe how you tested it, and link the issue your work addresses.
+4. Open a pull request against the `main` branch of `deepikagandla7456/devfabric`. Fill out the [pull request template](.github/PULL_REQUEST_TEMPLATE.md), explain what you changed, describe how you tested it, and link the issue your work addresses.
 5. If you are participating in NSoC, include **`NSoC'26`** in your pull request title.
 
 ## Need help?
@@ -115,4 +115,4 @@ Ask questions on your assigned issue or open a new issue for a bug or feature id
 
 ## License
 
-By contributing to DevFabric, you agree that your contributions will be licensed under the project's [MIT License](../LICENSE).
+By contributing to DevFabric, you agree that your contributions will be licensed under the project's [MIT License](LICENSE).
